@@ -1,0 +1,26 @@
+{
+ "plugins": [
+  {
+   "id": "FxRoll",
+   "name": "FX Destroy",
+   "series": "71 Series",
+   "version": "1.0.18",
+   "color": "#E3001B",
+   "cover": "https://71-audio.com/img/FxRoll.jpg",
+   "desc": {
+    "fr": "Un piano roll d'effets calé sur la timeline de ta session : tu dessines des notes et chaque ligne est un effet. CUT, REPEAT, REVERSE, TAPE STOP, PITCH UP, PITCH DOWN, FILTER, PHONE, DISTO, BITCRUSH, DELAY, REVERB et RING MOD, chacun avec ses réglages (repris des plugins d'origine : Stutter, Destructor, Crash Delay, FilterVerb…) et son volume. Mesures infinies, zoom, FOLLOW comme dans Ableton, grille 1/4, 1/8 ou 1/16.",
+    "en": "An effects piano roll locked to your session's timeline: draw notes, and each lane is an effect. CUT, REPEAT, REVERSE, TAPE STOP, PITCH UP, PITCH DOWN, FILTER, PHONE, DISTO, BITCRUSH, DELAY, REVERB and RING MOD, each with its own settings (taken from the original plugins: Stutter, Destructor, Crash Delay, FilterVerb…) and volume. Endless bars, zoom, FOLLOW like in Ableton, 1/4, 1/8 or 1/16 grid.",
+    "es": "Un piano roll de efectos sincronizado con la línea de tiempo de tu sesión: dibujas notas y cada línea es un efecto. CUT, REPEAT, REVERSE, TAPE STOP, PITCH UP, PITCH DOWN, FILTER, PHONE, DISTO, BITCRUSH, DELAY, REVERB y RING MOD, cada uno con sus ajustes (de los plugins originales: Stutter, Destructor, Crash Delay, FilterVerb…) y su volumen. Compases infinitos, zoom, FOLLOW como en Ableton, rejilla 1/4, 1/8 o 1/16.",
+    "pl": "Piano roll efektów zsynchronizowany z osią czasu sesji: rysujesz nuty, a każda linia to efekt. CUT, REPEAT, REVERSE, TAPE STOP, PITCH UP, PITCH DOWN, FILTER, PHONE, DISTO, BITCRUSH, DELAY, REVERB i RING MOD, każdy z własnymi ustawieniami (z oryginalnych pluginów: Stutter, Destructor, Crash Delay, FilterVerb…) i głośnością. Nieskończone takty, zoom, FOLLOW jak w Ableton, siatka 1/4, 1/8 lub 1/16.",
+    "pt": "Um piano roll de efeitos travado na timeline da sua sessão: você desenha notas e cada linha é um efeito. CUT, REPEAT, REVERSE, TAPE STOP, PITCH UP, PITCH DOWN, FILTER, PHONE, DISTO, BITCRUSH, DELAY, REVERB e RING MOD, cada um com seus ajustes (dos plugins originais: Stutter, Destructor, Crash Delay, FilterVerb…) e volume. Compassos infinitos, zoom, FOLLOW como no Ableton, grade 1/4, 1/8 ou 1/16."
+   },
+   "tags": {
+    "fr": "FX · Timeline · Destruction",
+    "en": "FX · Timeline · Destruction",
+    "es": "FX · Timeline · Destrucción",
+    "pl": "FX · Timeline · Destrukcja",
+    "pt": "FX · Timeline · Destruição"
+   }
+  }
+ ]
+}
