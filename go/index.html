@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>71 Audio · Free plugins</title>
+<meta name="description" content="All Matt Tosi plugins, free. Leave your email, get the app.">
+<link rel="icon" href="/img/perso-mail.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Gochi+Hand&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<!-- Ad landing page (Matt 27 nov): "un truc très simple, ils mettent leur mail et ils ont direct accès".
+     Email -> Supabase site_emails (its trigger mails the app links via Brevo).
+     Computer: the Mac / Windows download appears right away. Phone: "check the mail on your computer".
+     Link for ads: https://71-audio.com/go/?lang=es  (fr / en / es / pl / pt) -->
+<style>
+:root {
+  --paper: #f3ecdc; --ink: #161310; --ink-soft: #4f473d; --red: #d9141a; --red-dark: #a10e12; --lime: #E8FF5A;
+  --f-drip: "Rubik Wet Paint", Impact, sans-serif;
+  --f-hand: "Gochi Hand", "Comic Sans MS", cursive;
+  --f-body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --wobble: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--f-body);
+  padding: 18px 16px 40px; min-height: 100vh;
+  background-image: radial-gradient(rgba(22,19,16,.035) 1px, transparent 1px), radial-gradient(rgba(22,19,16,.025) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
+}
+.wrap { max-width: 560px; margin: 0 auto; text-align: center; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+.logo { font: 400 22px/1 var(--f-drip); color: var(--ink); text-decoration: none; }
+.logo b { color: var(--red); font-weight: 400; }
+.langs { display: flex; gap: 4px; }
+.langs button { font: 700 12px var(--f-body); background: transparent; border: 2px solid var(--ink); border-radius: 6px; padding: 3px 6px; cursor: pointer; color: var(--ink); }
+.langs button.on { background: var(--ink); color: var(--paper); }
+h1 { font: 400 clamp(40px, 12vw, 64px)/.95 var(--f-drip); margin: 6px 0 10px; color: var(--ink); }
+h1 span { color: var(--red); display: block; }
+.sub { font-size: 17px; color: var(--ink-soft); margin: 0 auto 18px; max-width: 30em; }
+.sub b { color: var(--ink); }
+.strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 0 0 20px; }
+.strip img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 10px; display: block; background: #fff; }
+.card { border: 3px solid var(--ink); border-radius: var(--wobble); background: #fffaf0; padding: 20px 16px 18px; box-shadow: 5px 6px 0 var(--ink); }
+.card h2 { font: 400 26px/1.15 var(--f-hand); margin: 0 0 12px; }
+form { display: flex; flex-direction: column; gap: 10px; }
+input[type=email] { font: 400 19px var(--f-body); padding: 14px 14px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); width: 100%; }
+input[type=email]:focus { outline: 3px solid var(--red); outline-offset: 2px; }
+.btn { display: block; width: 100%; font: 400 24px/1.1 var(--f-hand); background: var(--red); color: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 14px 12px; cursor: pointer; text-decoration: none; box-shadow: 3px 4px 0 var(--ink); }
+.btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn[disabled] { opacity: .6; }
+.btn.dark { background: var(--ink); }
+.small { font-size: 13.5px; color: var(--ink-soft); margin: 10px 0 0; }
+.err { color: var(--red-dark); font-weight: 700; font-size: 15px; min-height: 1em; margin: 0; }
+.ok { font: 400 22px/1.35 var(--f-hand); background: var(--lime); border: 3px solid var(--ink); border-radius: 12px; padding: 14px; margin: 0 0 14px; }
+.dl { display: flex; flex-direction: column; gap: 10px; }
+.other { font-size: 15px; margin-top: 4px; }
+.other a { color: var(--ink); font-weight: 700; }
+.steps { text-align: left; margin: 14px 0 0; padding-left: 22px; font-size: 15.5px; color: var(--ink-soft); }
+.steps li { margin: 3px 0; }
+.trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; font: 400 18px var(--f-hand); }
+.hide { display: none !important; }
+.pill { display: inline-block; font: 400 19px/1.2 var(--f-hand); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 6px 14px; margin: 0 0 14px; text-decoration: none; }
+.pill b { color: #ff5a5f; font-weight: 400; }
+.list { margin: 26px 0 0; text-align: left; }
+.list h3 { font: 400 30px/1 var(--f-drip); text-align: center; margin: 0 0 12px; color: var(--ink); }
+.list h3 span { color: var(--red); }
+.plugs { display: grid; grid-template-columns: 1fr; gap: 7px; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 520px) { .plugs { grid-template-columns: 1fr 1fr; } }
+.plugs li { display: flex; align-items: center; gap: 10px; background: #fffaf0; border: 2.5px solid var(--ink); border-radius: 10px; padding: 7px 10px; }
+.plugs .e { font-size: 22px; width: 28px; text-align: center; flex: none; }
+.plugs b { display: block; font: 400 19px/1.1 var(--f-hand); }
+.plugs small { display: block; font-size: 14px; line-height: 1.3; color: var(--ink-soft); }
+.plugs .tag { margin-left: auto; flex: none; font: 700 10.5px var(--f-body); background: var(--red); color: #fff; border-radius: 5px; padding: 2px 6px; }
+.more { text-align: center; font: 400 19px var(--f-hand); margin: 12px 0 0; }
+.again { margin-top: 16px; }
+.ig { margin-top: 26px; font-size: 14px; color: var(--ink-soft); }
+.ig a { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="/">71 <b>AUDIO</b></a>
+    <div class="langs" id="langs" aria-label="Language">
+      <button data-l="es">ES</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="pt">PT</button><button data-l="pl">PL</button>
+    </div>
+  </div>
+
+  <h1><span data-t="h1a">Plugins</span><span data-t="h1b">gratis.</span></h1>
+  <p class="sub" data-t="sub">Hechos por <b>Matt Tosi</b>, productor en París (discos de oro). Una app, todos los plugins, para siempre.</p>
+
+  <div class="strip" aria-hidden="true">
+    <img src="/img/TrapTrasher.jpg" alt=""><img src="/img/VoiceTrash.jpg" alt=""><img src="/img/PhoneBass.jpg" alt=""><img src="/img/Destructor.jpg" alt="">
+  </div>
+
+  <a class="pill" href="#list" data-t="pill">16 plugins · <b>808</b> · voz · glitch · delay · synths 👇</a>
+
+  <div class="card" id="card">
+    <!-- step 1: the email -->
+    <div id="step1">
+      <h2 data-t="ask">Pon tu email y entra 👇</h2>
+      <form id="f" novalidate>
+        <input type="email" name="email" id="email" autocomplete="email" inputmode="email" required placeholder="tu@email.com" aria-label="Email">
+        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit" id="go" data-t="go">Quiero los plugins 🔥</button>
+      </form>
+      <p class="small" data-t="free">Gratis. Sin suscripción. Solo tu email.</p>
+    </div>
+
+    <!-- step 2 on a computer: download right away -->
+    <div id="stepPc" class="hide">
+      <p class="ok" data-t="okPc">¡Es tuyo! 🔥 Descarga la app:</p>
+      <div class="dl">
+        <a class="btn" id="dlMain" href="#">…</a>
+        <p class="other"><span data-t="other">¿Otro ordenador?</span> <a id="dlOther" href="#">…</a></p>
+      </div>
+      <ol class="steps">
+        <li data-t="s1">Abre el archivo y instala la app.</li>
+        <li data-t="s2">Crea tu cuenta con este mismo email (te llega un código).</li>
+        <li data-t="s3">Todos los plugins se instalan solos en tu DAW.</li>
+      </ol>
+    </div>
+
+    <!-- step 2 on a phone: the mail goes to their inbox -->
+    <div id="stepPhone" class="hide">
+      <p class="ok" id="okPhone" data-t="okPhone">¡Listo! 📩 Te mandamos el enlace por email. Ábrelo esta noche en tu ordenador (Mac o PC) e instala la app.</p>
+      <p class="small" data-t="phoneWhy">Los plugins funcionan en ordenador, dentro de tu DAW (FL Studio, Ableton, Logic…).</p>
+    </div>
+  </div>
+
+  <section class="list" id="list">
+    <h3><span data-t="lh">Lo que te llevas</span> <span style="color:var(--ink)">(16)</span></h3>
+    <ul class="plugs" id="plugs"></ul>
+    <p class="more" data-t="more">+ los nuevos plugins llegan solos a la app 🔥</p>
+    <a class="btn again" href="#card" id="again" data-t="again">Los quiero gratis 🔥</a>
+  </section>
+
+  <div class="trust"><span>✔ Mac</span><span>✔ Windows</span><span>✔ VST3 / AU</span><span data-t="t4">✔ 100% gratis</span></div>
+  <p class="ig">Instagram · <a href="https://www.instagram.com/matthieu_tosi/" target="_blank" rel="noopener">@matthieu_tosi</a></p>
+</div>
+
+<script>
+(function () {
+  var MAC = "https://github.com/thegametuotuo-pixel/71audio-updates/releases/latest/download/71-Audio-App-Mac.dmg";
+  var WIN = "https://github.com/thegametuotuo-pixel/71audio-updates/releases/latest/download/71-Audio-App-Windows-setup.exe";
+  var T = {
+    es: { pill: "16 plugins · <b>808</b> · voz · glitch · delay · synths 👇", lh: "Lo que te llevas", more: "+ los nuevos plugins llegan solos a la app 🔥", again: "Los quiero gratis 🔥", h1a: "Plugins", h1b: "gratis.", sub: "Hechos por <b>Matt Tosi</b>, productor en París (discos de oro). Una app, todos los plugins, para siempre.",
+      ask: "Pon tu email y entra 👇", go: "Quiero los plugins 🔥", free: "Gratis. Sin suscripción. Solo tu email.", ph: "tu@email.com",
+      okPc: "¡Es tuyo! 🔥 Descarga la app:", other: "¿Otro ordenador?", s1: "Abre el archivo e instala la app.", s2: "Crea tu cuenta con este mismo email (te llega un código).", s3: "Todos los plugins se instalan solos en tu DAW.",
+      okPhone: "¡Listo! 📩 Te mandamos el enlace por email. Ábrelo esta noche en tu ordenador (Mac o PC) e instala la app.",
+      already: "Ya te mandamos el enlace ✔ Revisa tu email (y la carpeta de spam o «Promociones»). Ábrelo en tu ordenador (Mac o PC) e instala la app.",
+      phoneWhy: "Los plugins funcionan en ordenador, dentro de tu DAW (FL Studio, Ableton, Logic…).", t4: "✔ 100% gratis",
+      bad: "Revisa tu email 🙏", dlMac: "Descargar para Mac", dlWin: "Descargar para Windows" },
+    en: { pill: "16 plugins · <b>808</b> · vocals · glitch · delay · synths 👇", lh: "What you get", more: "+ new plugins land in the app by themselves 🔥", again: "I want them free 🔥", h1a: "Plugins.", h1b: "Free.", sub: "Made by <b>Matt Tosi</b>, producer in Paris (gold records). One app, every plugin, forever.",
+      ask: "Drop your email and get in 👇", go: "Give me the plugins 🔥", free: "Free. No subscription. Just your email.", ph: "you@email.com",
+      okPc: "It's yours 🔥 Download the app:", other: "Other computer?", s1: "Open the file and install the app.", s2: "Create your account with this same email (you'll get a code).", s3: "Every plugin installs itself in your DAW.",
+      okPhone: "Done! 📩 We just emailed you the link. Open it tonight on your computer (Mac or PC) and install the app.",
+      already: "We already sent you the link ✔ Check your inbox (and your spam or Promotions folder). Open it on your computer (Mac or PC) and install the app.",
+      phoneWhy: "The plugins run on a computer, inside your DAW (FL Studio, Ableton, Logic…).", t4: "✔ 100% free",
+      bad: "Check your email 🙏", dlMac: "Download for Mac", dlWin: "Download for Windows" },
+    fr: { pill: "16 plugins · <b>808</b> · voix · glitch · delay · synthés 👇", lh: "Ce que tu récupères", more: "+ les nouveaux plugins arrivent tout seuls dans l'app 🔥", again: "Je les veux gratuits 🔥", h1a: "Plugins", h1b: "gratuits.", sub: "Faits par <b>Matt Tosi</b>, producteur à Paris (disques d'or). Une app, tous les plugins, pour toujours.",
+      ask: "Mets ton mail et entre 👇", go: "Je veux les plugins 🔥", free: "Gratuit. Pas d'abonnement. Juste ton mail.", ph: "toi@email.com",
+      okPc: "C'est à toi 🔥 Télécharge l'app :", other: "Autre ordi ?", s1: "Ouvre le fichier et installe l'app.", s2: "Crée ton compte avec ce même mail (tu reçois un code).", s3: "Tous les plugins s'installent tout seuls dans ton DAW.",
+      okPhone: "C'est parti ! 📩 On t'a envoyé le lien par mail. Ouvre-le ce soir sur ton ordi (Mac ou PC) et installe l'app.",
+      already: "On t'a déjà envoyé le lien ✔ Regarde tes mails (et tes spams ou « Promotions »). Ouvre-le sur ton ordi (Mac ou PC) et installe l'app.",
+      phoneWhy: "Les plugins tournent sur ordi, dans ton DAW (FL Studio, Ableton, Logic…).", t4: "✔ 100 % gratuit",
+      bad: "Vérifie ton mail 🙏", dlMac: "Télécharger pour Mac", dlWin: "Télécharger pour Windows" },
+    pt: { pill: "16 plugins · <b>808</b> · voz · glitch · delay · synths 👇", lh: "O que você leva", more: "+ os novos plugins chegam sozinhos no app 🔥", again: "Quero de graça 🔥", h1a: "Plugins", h1b: "grátis.", sub: "Feitos por <b>Matt Tosi</b>, produtor em Paris (discos de ouro). Um app, todos os plugins, para sempre.",
+      ask: "Coloca teu e-mail e entra 👇", go: "Quero os plugins 🔥", free: "Grátis. Sem assinatura. Só teu e-mail.", ph: "voce@email.com",
+      okPc: "É teu! 🔥 Baixa o app:", other: "Outro computador?", s1: "Abre o arquivo e instala o app.", s2: "Cria tua conta com este mesmo e-mail (você recebe um código).", s3: "Todos os plugins se instalam sozinhos no teu DAW.",
+      okPhone: "Pronto! 📩 Mandamos o link por e-mail. Abre hoje à noite no computador (Mac ou PC) e instala o app.",
+      already: "Já te mandamos o link ✔ Confere teu e-mail (e a pasta de spam ou «Promoções»). Abre no computador (Mac ou PC) e instala o app.",
+      phoneWhy: "Os plugins rodam no computador, dentro do teu DAW (FL Studio, Ableton, Logic…).", t4: "✔ 100% grátis",
+      bad: "Confere teu e-mail 🙏", dlMac: "Baixar para Mac", dlWin: "Baixar para Windows" },
+    pl: { pill: "16 pluginów · <b>808</b> · wokal · glitch · delay · syntezatory 👇", lh: "Co dostajesz", more: "+ nowe pluginy same trafiają do aplikacji 🔥", again: "Chcę je za darmo 🔥", h1a: "Pluginy", h1b: "za darmo.", sub: "Robi je <b>Matt Tosi</b>, producent z Paryża (złote płyty). Jedna aplikacja, wszystkie pluginy, na zawsze.",
+      ask: "Wpisz swój e-mail i wchodź 👇", go: "Chcę pluginy 🔥", free: "Za darmo. Bez subskrypcji. Tylko Twój e-mail.", ph: "ty@email.com",
+      okPc: "Są Twoje 🔥 Pobierz aplikację:", other: "Inny komputer?", s1: "Otwórz plik i zainstaluj aplikację.", s2: "Załóż konto na ten sam e-mail (dostaniesz kod).", s3: "Wszystkie pluginy same zainstalują się w Twoim DAW.",
+      okPhone: "Gotowe! 📩 Wysłaliśmy Ci link mailem. Otwórz go wieczorem na komputerze (Mac lub PC) i zainstaluj aplikację.",
+      already: "Link już do Ciebie wysłaliśmy ✔ Sprawdź skrzynkę (i folder spam lub „Oferty”). Otwórz go na komputerze (Mac lub PC) i zainstaluj aplikację.",
+      phoneWhy: "Pluginy działają na komputerze, w Twoim DAW (FL Studio, Ableton, Logic…).", t4: "✔ 100% za darmo",
+      bad: "Sprawdź e-mail 🙏", dlMac: "Pobierz na Maca", dlWin: "Pobierz na Windows" }
+  };
+
+  // [emoji, name, es, en, fr, pt, pl, tag]
+  var PLUGS = [
+    ["💥", "Trap Trasher", "El 808 aplasta todo el mix", "The 808 slams the whole mix", "Le 808 écrase tout le mix", "O 808 esmaga a mix inteira", "808 miażdży cały miks", "TOP"],
+    ["🗣️", "Voice Trash", "Destroza la voz en los kicks", "Wrecks the vocal on the kicks", "Détruit la voix sur les kicks", "Destrói a voz nos kicks", "Niszczy wokal na stopach", "TOP"],
+    ["🧨", "FX Trash", "8 efectos en los pasos que eliges", "8 effects on the steps you pick", "8 effets sur les pas que tu cliques", "8 efeitos nos passos que você escolhe", "8 efektów na wybranych krokach", "NEW"],
+    ["📱", "Phone Bass", "Tu 808 suena hasta en el móvil", "Your 808 hits even on phones", "Ton 808 s'entend même sur téléphone", "Teu 808 aparece até no celular", "Twoje 808 słychać nawet w telefonie", ""],
+    ["🔊", "Bass Trasher", "Synth: los 808 y bajos de Matt", "Synth: Matt's 808s & basses", "Synthé : les 808 et basses de Matt", "Synth: os 808 e baixos do Matt", "Syntezator: 808 i basy Matta", "SYNTH"],
+    ["🎹", "Leadtrash", "Synth de leads + rack de efectos", "Lead synth + FX rack", "Synthé lead + rack d'effets", "Synth de lead + rack de efeitos", "Syntezator leadów + rack efektów", "SYNTH"],
+    ["🔥", "Destructor", "Distorsión sin piedad", "Merciless distortion", "Distorsion sans pitié", "Distorção sem dó", "Bezlitosny przester", ""],
+    ["✂️", "Cut Destroy", "Cortes y glitches al tempo", "Tempo-locked cuts & glitches", "Coupes et glitchs au tempo", "Cortes e glitches no tempo", "Cięcia i glitche do tempa", ""],
+    ["🎃", "Cut Destroy Halloween", "La versión Halloween", "The Halloween edition", "L'édition Halloween", "A edição Halloween", "Edycja Halloween", ""],
+    ["🚗", "Crash Delay", "Delay ping-pong bien sucio", "Dirty ping-pong delay", "Delay ping-pong bien sale", "Delay ping-pong bem sujo", "Brudny delay ping-pong", ""],
+    ["🔁", "Stutter", "Stutters locos al tempo", "Crazy tempo-locked stutters", "Stutters fous au tempo", "Stutters malucos no tempo", "Szalone stuttery do tempa", ""],
+    ["⏪", "ReversVerb", "Reverb al revés en la voz", "Reverse reverb on the vocal", "Reverb inversée sur la voix", "Reverb invertido na voz", "Odwrócony pogłos na wokalu", ""],
+    ["💎", "FilterVerb", "Filtro + reverb cristal, un knob", "Filter + crystal reverb, one knob", "Filtre + reverb cristal, un bouton", "Filtro + reverb cristal, um knob", "Filtr + kryształowy pogłos, jedna gałka", ""],
+    ["🚀", "Riser", "Subida infinita para tus drops", "Endless riser for your drops", "Montée infinie pour tes drops", "Subida infinita pros teus drops", "Niekończący się riser do dropów", ""],
+    ["🦇", "Vampire", "Estéreo ancho que muerde", "Wide stereo that bites", "Stéréo large qui mord", "Estéreo largo que morde", "Szerokie stereo, które gryzie", ""],
+    ["🎛️", "71 Rack", "Todos los módulos en un rack", "Every module in one rack", "Tous les modules dans un rack", "Todos os módulos num rack", "Wszystkie moduły w jednym racku", ""]
+  ];
+  var COL = { es: 2, en: 3, fr: 4, pt: 5, pl: 6 };
+  function renderPlugs() {
+    document.getElementById("plugs").innerHTML = PLUGS.map(function (p) {
+      return '<li><span class="e" aria-hidden="true">' + p[0] + '</span><span><b>' + p[1] + '</b><small>' + p[COL[L]] + '</small></span>' + (p[7] ? '<span class="tag">' + p[7] + '</span>' : '') + '</li>';
+    }).join("");
+  }
+
+  function pick() {
+    var q = (location.search.match(/[?&]lang=(fr|en|es|pl|pt)/) || [])[1]; if (q) return q;
+    try { var m = localStorage.getItem("71a_lang"); if (/^(fr|en|es|pl|pt)$/.test(m)) return m; } catch (e) {}
+    var two = ((navigator.languages && navigator.languages[0]) || navigator.language || "es").slice(0, 2).toLowerCase();
+    return T[two] ? two : "en";
+  }
+  var L = pick();
+
+  // Ad attribution (Matt, 17 dec, Meta test): ?utm_source=meta&utm_campaign=...&utm_content=...
+  // -> "meta|campaign|ad", saved with the email. Kept 30 days so a visitor who comes back still counts.
+  var SRC = (function () {
+    function q(k) { var m = location.search.match(new RegExp("[?&]" + k + "=([^&]*)")); try { return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""; } catch (e) { return ""; } }
+    var s = q("utm_source");
+    if (s) {
+      s = [s, q("utm_campaign"), q("utm_content")].join("|").replace(/[^\w|\- .]/g, "").slice(0, 120);
+      try { localStorage.setItem("71a_src", JSON.stringify({ s: s, t: Date.now() })); } catch (e) {}
+      return s;
+    }
+    try { var o = JSON.parse(localStorage.getItem("71a_src") || "null"); if (o && Date.now() - o.t < 30 * 864e5) return o.s; } catch (e) {}
+    return "";
+  })();
+  var ua = navigator.userAgent;
+  var phone = /Android|iPhone|iPad|iPod|Mobile|Instagram|FBAN|FBAV/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var mac = /Mac/i.test(navigator.platform || ua) && !phone;
+  var state = "form";
+
+  function apply(l) {
+    L = l; var t = T[l];
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (t[k]) el.innerHTML = t[k]; });
+    document.getElementById("email").placeholder = t.ph;
+    document.querySelectorAll("#langs button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-l") === l); });
+    var a = document.getElementById("dlMain"), o = document.getElementById("dlOther");
+    a.href = mac ? MAC : WIN; a.textContent = (mac ? t.dlMac : t.dlWin) + " ⬇";
+    o.href = mac ? WIN : MAC; o.textContent = mac ? t.dlWin : t.dlMac;
+    if (state === "already") document.getElementById("okPhone").innerHTML = t.already;
+    renderPlugs();
+    try { localStorage.setItem("71a_lang", l); } catch (e) {}
+  }
+  document.getElementById("again").addEventListener("click", function (e) {
+    e.preventDefault(); document.getElementById("card").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (state === "form") setTimeout(function () { document.getElementById("email").focus({ preventScroll: true }); }, 400);
+  });
+  document.getElementById("langs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) apply(b.getAttribute("data-l")); });
+  apply(L);
+
+  function done(already) {
+    document.getElementById("step1").classList.add("hide");
+    if (phone) {
+      state = already ? "already" : "sent";
+      if (already) document.getElementById("okPhone").innerHTML = T[L].already;
+      document.getElementById("stepPhone").classList.remove("hide");
+    } else {
+      state = "pc";
+      document.getElementById("stepPc").classList.remove("hide");
+    }
+  }
+
+  document.getElementById("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, addr = f.email.value.trim().toLowerCase(), err = document.getElementById("err");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr) || addr.length > 200) { err.textContent = T[L].bad; f.email.focus(); return; }
+    err.textContent = "";
+    if (f["bot-field"].value) { done(false); return; }
+    // every request sends the mail again (SQL 65, Matt 27 nov); the server ignores repeats within 10 min
+    var btn = document.getElementById("go"); btn.disabled = true;
+    var row = { email: addr };
+    if (SRC) row.source = SRC;   // needs SQL 87 (column "source") BEFORE this page goes online
+    fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/site_emails", {
+      method: "POST",
+      headers: { "apikey": "sb_publishable_dSLBuR3HlIAX0rrjlhFzmg_fyeUxxhj", "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify(row)
+    }).then(function (r) {
+      done(r.status === 409);   // 409 only before SQL 65 is run (address was unique then)
+    }).catch(function () { done(false); });
+  });
+})();
+</script>
+</body>
+</html>
