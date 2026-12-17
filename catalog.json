@@ -1,10 +1,32 @@
 {
  "plugins": [
   {
+   "id": "MetalTrash",
+   "name": "Metal Trash",
+   "series": "71 Series",
+   "version": "1.0.19",
+   "color": "#E3001B",
+   "cover": "https://71-audio.com/img/MetalTrash.jpg",
+   "tags": {
+    "fr": "FX · Ring mod · Métal",
+    "en": "FX · Ring mod · Metal",
+    "es": "FX · Ring mod · Metal",
+    "pl": "FX · Ring mod · Metal",
+    "pt": "FX · Ring mod · Metal"
+   },
+   "desc": {
+    "fr": "Metal Trash transforme n'importe quel son en métal industriel ultra énervé : ring mod + wavefolder, poly, sur un synthé comme sur une piste audio. Un pad XY à 4 coins (RING, CLANG, GRIND, SCRAP), puis KICK HIT (un kick ajouté sur chaque attaque), CUT calé sur le tempo, DIRT, PUMP, CHORUS, WIDTH, DRUM GATE pour changer un son long en son de batterie, et un bouton OTT. 16 presets complètement déglingués.",
+    "en": "Metal Trash turns any sound into furious industrial metal: ring mod + wavefolder, polyphonic, on a synth or an audio track. A 4-corner XY pad (RING, CLANG, GRIND, SCRAP), then KICK HIT (a kick added on every attack), tempo-locked CUT, DIRT, PUMP, CHORUS, WIDTH, a DRUM GATE that turns long sounds into drum hits, and an OTT button. 16 totally unhinged presets.",
+    "es": "Metal Trash convierte cualquier sonido en metal industrial rabioso: ring mod + wavefolder, polifónico, en un sintetizador o en una pista de audio. Un pad XY de 4 esquinas (RING, CLANG, GRIND, SCRAP), luego KICK HIT (un bombo añadido en cada ataque), CUT sincronizado al tempo, DIRT, PUMP, CHORUS, WIDTH, un DRUM GATE que convierte sonidos largos en golpes de batería, y un botón OTT. 16 presets totalmente desquiciados.",
+    "pl": "Metal Trash zamienia każdy dźwięk we wściekły industrialny metal: ring mod + wavefolder, polifonicznie, na syntezatorze albo na ścieżce audio. Pad XY z 4 rogami (RING, CLANG, GRIND, SCRAP), potem KICK HIT (stopa dodana na każdym ataku), CUT zsynchronizowany z tempem, DIRT, PUMP, CHORUS, WIDTH, DRUM GATE, który zmienia długie dźwięki w uderzenia perkusji, i przycisk OTT. 16 kompletnie szalonych presetów.",
+    "pt": "Metal Trash transforma qualquer som em metal industrial furioso: ring mod + wavefolder, polifônico, num synth ou numa faixa de áudio. Um pad XY de 4 cantos (RING, CLANG, GRIND, SCRAP), depois KICK HIT (um kick adicionado em cada ataque), CUT sincronizado ao tempo, DIRT, PUMP, CHORUS, WIDTH, um DRUM GATE que transforma sons longos em batidas, e um botão OTT. 16 presets totalmente insanos."
+   }
+  },
+  {
    "id": "FxRoll",
    "name": "FX Destroy",
    "series": "71 Series",
-   "version": "1.0.18",
+   "version": "1.0.19",
    "color": "#E3001B",
    "cover": "https://71-audio.com/img/FxRoll.jpg",
    "desc": {
@@ -21,6 +43,82 @@
     "pl": "FX · Timeline · Destrukcja",
     "pt": "FX · Timeline · Destruição"
    }
+  },
+  {
+   "id": "BassTrasher",
+   "version": "1.0.19"
+  },
+  {
+   "id": "ChipTrasher",
+   "version": "1.0.19"
+  },
+  {
+   "id": "CrashDelay",
+   "version": "1.0.19"
+  },
+  {
+   "id": "CutDestroy",
+   "version": "1.0.19"
+  },
+  {
+   "id": "CutDestroyHalloween",
+   "version": "1.0.19"
+  },
+  {
+   "id": "Destructor",
+   "version": "1.0.19"
+  },
+  {
+   "id": "FilterVerb",
+   "version": "1.0.19"
+  },
+  {
+   "id": "FxTrash",
+   "version": "1.0.19"
+  },
+  {
+   "id": "GrainTrash",
+   "version": "1.0.19"
+  },
+  {
+   "id": "Leadtrash",
+   "version": "1.0.19"
+  },
+  {
+   "id": "PhoneBass",
+   "version": "1.0.19"
+  },
+  {
+   "id": "Rack63",
+   "version": "1.0.19"
+  },
+  {
+   "id": "ReversVerb",
+   "version": "1.0.19"
+  },
+  {
+   "id": "Riser",
+   "version": "1.0.19"
+  },
+  {
+   "id": "SpeedRoom",
+   "version": "1.0.19"
+  },
+  {
+   "id": "Stutter",
+   "version": "1.0.19"
+  },
+  {
+   "id": "TrapTrasher",
+   "version": "1.0.19"
+  },
+  {
+   "id": "Vampire",
+   "version": "1.0.19"
+  },
+  {
+   "id": "VoiceTrash",
+   "version": "1.0.19"
   }
  ]
 }
