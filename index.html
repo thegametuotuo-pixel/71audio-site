@@ -486,7 +486,6 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
       <p class="ml"><span data-t="mL2">It runs on a computer, Mac or PC. Drop your email, I'll send you the link. Open it tonight in the studio.</span></p>
       <form class="sendlink">
         <input type="email" name="email" placeholder="you@example.com" required maxlength="200" autocomplete="email" aria-label="Email">
-        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <button class="go" type="submit"><span data-t="mGo2">Send me the link</span></button>
       </form>
     </div>
@@ -637,7 +636,6 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
       <p><span data-t="phoneP">You get the download link by email, to open on your computer (Mac or PC). 100% free.</span></p>
       <form id="phoneForm">
         <input type="email" name="email" placeholder="you@example.com" required maxlength="200">
-        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <button class="btn red" type="submit"><span data-t="sendLink">Get the plugins 🔥</span></button>
       </form>
       <p class="droid-only"><span data-t="droid">Producer Room, the phone app, is coming soon to Android.</span></p>
@@ -772,8 +770,10 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
       f.innerHTML = k === "already" ? '<p class="okmsg already">' + window.__tx("already") + "</p>"
         : big ? '<p class="okmsg">' + window.__tx("sentBig") + "</p>" : "<p>" + window.__tx("sent") + "</p>";
     }
-    if (f.elements["bot-field"].value) { show("sent"); return; }
+    // no hidden anti-bot field any more (17 dec): iPhone autofill filled it and real signups were silently dropped
     var btn = f.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
+    var tries = 0;
+    (function send() {
     fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/site_emails", {
       method: "POST",
       headers: { "apikey": "sb_publishable_dSLBuR3HlIAX0rrjlhFzmg_fyeUxxhj", "Content-Type": "application/json", "Prefer": "return=minimal" },
@@ -782,8 +782,10 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
         tz: (function () { try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || "").slice(0, 64) || null; } catch (x) { return null; } })(),
         src: ((location.search.match(/[?&]src=([a-z0-9-]{1,40})/i) || [])[1] || "").toLowerCase() || null })
     }).then(function (r) {
+      if (!r.ok && r.status !== 409 && tries++ < 1) return setTimeout(send, 1200);
       show(r.status === 409 ? "already" : "sent");
-    }).catch(function () { show("sent"); });
+    }).catch(function () { if (tries++ < 1) return setTimeout(send, 1200); show("sent"); });
+    })();
   });
   });
 })();
