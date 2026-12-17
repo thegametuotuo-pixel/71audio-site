@@ -105,7 +105,6 @@ input[type=email]:focus { outline: 3px solid var(--red); outline-offset: 2px; }
       <h2 data-t="ask">Pon tu email y entra 👇</h2>
       <form id="f" novalidate>
         <input type="email" name="email" id="email" autocomplete="email" inputmode="email" required placeholder="tu@email.com" aria-label="Email">
-        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <p class="err" id="err" role="alert"></p>
         <button class="btn" type="submit" id="go" data-t="go">Quiero los plugins 🔥</button>
       </form>
@@ -275,18 +274,26 @@ input[type=email]:focus { outline: 3px solid var(--red); outline-offset: 2px; }
     var f = e.target, addr = f.email.value.trim().toLowerCase(), err = document.getElementById("err");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr) || addr.length > 200) { err.textContent = T[L].bad; f.email.focus(); return; }
     err.textContent = "";
-    if (f["bot-field"].value) { done(false); return; }
-    // every request sends the mail again (SQL 65, Matt 27 nov); the server ignores repeats within 10 min
+    // no hidden anti-bot field any more (17 dec): iPhone autofill filled it and real signups were silently dropped
     var btn = document.getElementById("go"); btn.disabled = true;
     var row = { email: addr };
-    if (SRC) row.source = SRC;   // needs SQL 87 (column "source") BEFORE this page goes online
-    fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/site_emails", {
-      method: "POST",
-      headers: { "apikey": "sb_publishable_dSLBuR3HlIAX0rrjlhFzmg_fyeUxxhj", "Content-Type": "application/json", "Prefer": "return=minimal" },
-      body: JSON.stringify(row)
-    }).then(function (r) {
-      done(r.status === 409);   // 409 only before SQL 65 is run (address was unique then)
-    }).catch(function () { done(false); });
+    if (SRC) row.source = SRC;   // column "source" = SQL 87
+    var NET = { es: "Sin conexión, inténtalo otra vez 🙏", en: "No connection, try again 🙏", fr: "Pas de connexion, réessaie 🙏", pt: "Sem conexão, tenta de novo 🙏", pl: "Brak połączenia, spróbuj ponownie 🙏" };
+    function send(n) {
+      fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/site_emails", {
+        method: "POST",
+        headers: { "apikey": "sb_publishable_dSLBuR3HlIAX0rrjlhFzmg_fyeUxxhj", "Content-Type": "application/json", "Prefer": "return=minimal" },
+        body: JSON.stringify(row)
+      }).then(function (r) {
+        if (r.ok || r.status === 409) { done(r.status === 409); return; }
+        if (r.status === 400 && row.source) { delete row.source; return send(n); }   // never lose a signup over the tracking column
+        throw new Error(r.status);
+      }).catch(function () {
+        if (n < 1) return setTimeout(function () { send(n + 1); }, 1200);
+        btn.disabled = false; err.textContent = NET[L];
+      });
+    }
+    send(0);
   });
 })();
 </script>
