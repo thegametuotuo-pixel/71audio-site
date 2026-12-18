@@ -79,6 +79,16 @@ input[type=email]:focus { outline: 3px solid var(--red); outline-offset: 2px; }
 .again { margin-top: 16px; }
 .ig { margin-top: 26px; font-size: 14px; color: var(--ink-soft); }
 .ig a { color: var(--ink); font-weight: 700; }
+/* Phone (18 dec, Meta test): the email form comes right under the title, images after.
+   In Instagram's in-app browser the button was below the fold. Desktop order unchanged. */
+@media (max-width: 640px) {
+  .wrap { display: flex; flex-direction: column; }
+  .top, h1, .sub { order: -2; }
+  .card { order: -1; margin-bottom: 20px; }
+  .pill { align-self: center; }
+  h1 { font-size: clamp(36px, 11vw, 56px); margin-bottom: 6px; }
+  .sub { margin-bottom: 14px; font-size: 16px; }
+}
 </style>
 </head>
 <body>
