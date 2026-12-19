@@ -4,7 +4,7 @@
    "id": "MetalTrash",
    "name": "Metal Trash",
    "series": "71 Series",
-   "version": "1.0.19",
+   "version": "1.0.20",
    "color": "#E3001B",
    "cover": "https://71-audio.com/img/MetalTrash.jpg",
    "tags": {
@@ -26,7 +26,7 @@
    "id": "FxRoll",
    "name": "FX Destroy",
    "series": "71 Series",
-   "version": "1.0.19",
+   "version": "1.0.20",
    "color": "#E3001B",
    "cover": "https://71-audio.com/img/FxRoll.jpg",
    "desc": {
@@ -46,79 +46,95 @@
   },
   {
    "id": "BassTrasher",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "ChipTrasher",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "CrashDelay",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "CutDestroy",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "CutDestroyHalloween",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "Destructor",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "FilterVerb",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "FxTrash",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "GrainTrash",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "Leadtrash",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "PhoneBass",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "Rack63",
-   "version": "1.0.19"
+   "version": "1.0.20",
+   "name": "ROOM RACK",
+   "tags": {
+    "fr": "Rack · Modules · LFO · Room",
+    "en": "Rack · Modules · LFO · Room",
+    "es": "Rack · Módulos · LFO · Room",
+    "pl": "Rack · Moduły · LFO · Room",
+    "pt": "Rack · Módulos · LFO · Room"
+   },
+   "desc": {
+    "fr": "L'ancien 71 Rack devient ROOM RACK : tous les monstres dans une seule chaîne (Grain Trash et Metal Trash en plus), trois LFO calés sur le tempo, et en haut un bandeau avec les derniers sons de la Room. Clique dessus pour aller dans la Room.",
+    "en": "The old 71 Rack becomes ROOM RACK: all the monsters in one chain (plus Grain Trash and Metal Trash), three tempo-locked LFOs, and a band on top with the latest sounds from the Room. Click it to jump into the Room.",
+    "es": "El antiguo 71 Rack se convierte en ROOM RACK: todos los monstruos en una sola cadena (más Grain Trash y Metal Trash), tres LFO sincronizados al tempo y arriba una banda con los últimos sonidos de la Room. Haz clic para entrar en la Room.",
+    "pl": "Dawny 71 Rack to teraz ROOM RACK: wszystkie potwory w jednym łańcuchu (plus Grain Trash i Metal Trash), trzy LFO w tempie, a u góry pasek z najnowszymi dźwiękami z Room. Kliknij, żeby wejść do Room.",
+    "pt": "O antigo 71 Rack vira ROOM RACK: todos os monstros numa cadeia só (mais Grain Trash e Metal Trash), três LFOs no tempo e, em cima, uma faixa com os últimos sons da Room. Clica para entrar na Room."
+   }
   },
   {
    "id": "ReversVerb",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "Riser",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "SpeedRoom",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "Stutter",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "TrapTrasher",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "Vampire",
-   "version": "1.0.19"
+   "version": "1.0.20"
   },
   {
    "id": "VoiceTrash",
-   "version": "1.0.19"
+   "version": "1.0.20"
   }
- ]
+ ],
+ "bundle": "1.0.20"
 }
