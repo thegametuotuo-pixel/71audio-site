@@ -327,5 +327,7 @@
    "created_at": "2026-11-23T15:56:39.71473+00:00",
    "room_link": "profile/geronimo"
   }
- ]
+ ],
+ "hidden": true,
+ "_note": "hidden=true : bandeau noir avec juste LIVE (Matt 19 déc). Remettre false quand Matt veut du contenu."
 }
