@@ -4,7 +4,7 @@
    "id": "MetalTrash",
    "name": "Metal Trash",
    "series": "71 Series",
-   "version": "1.0.20",
+   "version": "1.0.21",
    "color": "#E3001B",
    "cover": "https://71-audio.com/img/MetalTrash.jpg",
    "tags": {
@@ -26,7 +26,7 @@
    "id": "FxRoll",
    "name": "FX Destroy",
    "series": "71 Series",
-   "version": "1.0.20",
+   "version": "1.0.21",
    "color": "#E3001B",
    "cover": "https://71-audio.com/img/FxRoll.jpg",
    "desc": {
@@ -46,51 +46,51 @@
   },
   {
    "id": "BassTrasher",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "ChipTrasher",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "CrashDelay",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "CutDestroy",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "CutDestroyHalloween",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "Destructor",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "FilterVerb",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "FxTrash",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "GrainTrash",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "Leadtrash",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "PhoneBass",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "Rack63",
-   "version": "1.0.20",
+   "version": "1.0.21",
    "name": "ROOM RACK",
    "tags": {
     "fr": "Rack · Modules · LFO · Room",
@@ -109,32 +109,32 @@
   },
   {
    "id": "ReversVerb",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "Riser",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "SpeedRoom",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "Stutter",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "TrapTrasher",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "Vampire",
-   "version": "1.0.20"
+   "version": "1.0.21"
   },
   {
    "id": "VoiceTrash",
-   "version": "1.0.20"
+   "version": "1.0.21"
   }
  ],
- "bundle": "1.0.20"
+ "bundle": "1.0.21"
 }
