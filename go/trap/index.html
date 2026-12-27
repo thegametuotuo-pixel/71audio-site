@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trap Trasher gratis</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Trap Trasher gratis"><meta property="og:image" content="https://71-audio.com/img/TrapTrasher.jpg">
+<link rel="icon" href="/img/perso-mail.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Gochi+Hand&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--p:#f5efe0;--k:#161310;--r:#e0141b;--s:#4f473d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--r);color:#fff;font:18px/1.4 "Atkinson Hyperlegible",Arial,sans-serif;overflow-x:clip}
+.top{background:var(--p);padding:8px 8px 0;position:relative}
+.art{display:block;width:100%;max-width:760px;margin:auto;height:auto;aspect-ratio:2330/1130;animation:hit 2.4s infinite}
+.drip{display:block;width:100%;height:46px;fill:var(--p)}
+@keyframes hit{0%,16%,100%{transform:none}2%{transform:scale(1.035) rotate(-1deg)}5%{transform:translate(-4px,3px) rotate(.8deg)}8%{transform:translate(4px,-2px)}11%{transform:translate(-2px,1px)}}
+@media(prefers-reduced-motion:reduce){.art,.b{animation:none!important}}
+main{max-width:560px;margin:auto;padding:0 16px 28px;text-align:center}
+h1{font:400 clamp(64px,22vw,140px)/.86 "Rubik Wet Paint",Impact,sans-serif;margin:0 0 14px;color:#fff;text-transform:uppercase;white-space:nowrap}
+h1.fr{font-size:clamp(54px,18vw,116px)}
+.say{font:400 clamp(27px,8vw,38px)/1.02 "Gochi Hand","Comic Sans MS",cursive;margin:0 auto 14px}
+form{display:grid;gap:10px}
+input{font:700 20px "Atkinson Hyperlegible",Arial,sans-serif;padding:16px 14px;border:4px solid var(--k);border-radius:10px;background:#fff;color:var(--k);width:100%;text-align:center}
+input:focus-visible,.b:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:74px;font:400 clamp(34px,10.5vw,46px)/1 "Rubik Wet Paint",Impact,sans-serif;text-transform:uppercase;background:var(--k);color:#fff;border:0;border-radius:10px;padding:14px 10px;cursor:pointer;text-decoration:none;animation:hit 2.4s infinite}
+.b[disabled]{opacity:.6}
+.wa{background:#0b7a3b;min-height:104px;font-size:clamp(27px,8vw,38px);border:4px solid #fff}.wa svg{width:54px;height:54px;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .b{flex-direction:column;gap:6px;min-height:96px;font-size:clamp(25px,7.4vw,42px);animation:none}.two small{font:700 15px/1.2 "Atkinson Hyperlegible",Arial,sans-serif;text-transform:none}
+.err{font-weight:700;margin:0;min-height:1.4em}
+.sm{font-size:16px;margin:12px 0 0}
+.ok h2{font:400 clamp(58px,17.5vw,104px)/.9 "Rubik Wet Paint",Impact,sans-serif;margin:0 0 12px;text-transform:uppercase}
+[hidden]{display:none!important}
+.demo{background:var(--k);color:#fff;font-size:14px;padding:8px 16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.demo button{font:700 14px Arial;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #fff;background:none;color:#fff}
+</style></head><body>
+<div class="top"><img class="art" src="trap.jpg" alt="Trap Trasher"></div>
+<svg class="drip" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V12C392 12 392 30 385 30S378 12 368 12 356 20 350 20 343 10 332 10 322 44 315 44 308 14 296 14 284 26 277 26 270 10 256 10 246 36 239 36 231 12 218 12 206 22 199 22 191 10 178 10 168 42 160 42 152 14 140 14 128 24 121 24 113 10 100 10 90 34 83 34 75 12 62 12 50 26 44 26 36 10 24 10 16 38 9 38 3 14 0 14Z"/></svg>
+<main>
+<section id="s1">
+<h1 data-t="h"></h1><p class="say" data-t="say"></p>
+<form id="f" novalidate><input id="email" type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email"><button class="b" id="go" data-t="go"></button><p class="err" id="err" role="alert"></p></form>
+<p class="sm" data-t="by" style="margin-top:0"></p>
+</section>
+<section id="s2" class="ok" hidden>
+<h2 data-t="ok"></h2><p class="say" data-t="pc"></p>
+<a class="b wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M8.6 8.2c-.3 3.600 3.300 7.300 7 7.200l.7-1.700-2.200-1.100-1 1c-1.300-.6-2.200-1.500-2.700-2.700l1-1-1-2.200z" fill="#fff" stroke="none"/></svg><span data-t="wa"></span></a>
+<p class="sm" data-t="how"></p><p class="sm" data-t="mail"></p>
+</section>
+<section id="s3" class="ok" hidden>
+<h2 data-t="ok"></h2><p class="say" data-t="dl"></p>
+<div class="two"><a class="b" id="dw"><small data-t="for"></small>Windows</a><a class="b" id="dm"><small data-t="for"></small>Mac</a></div>
+</section>
+</main>
+<script>{
+const DEMO=false,/* lien de la chaîne WhatsApp 71 Audio ; vide = bouton caché */WA="https://whatsapp.com/channel/0029VbDrLNqBqbr4H1TNle3P",$=i=>document.getElementById(i);
+const U="https://github.com/thegametuotuo-pixel/71audio-updates/releases/latest/download/71-Audio-App-",WIN=U+"Windows-setup.exe",MAC=U+"Mac.dmg";
+const T={es:{h:"Gratis",say:"Tu 808 aplasta todo el mix.",ph:"tu@email.com",go:"¡Lo quiero!",by:"Por Matt Tosi. Para Windows y Mac.",bad:"Revisa tu email",dup:"Ya te lo mandamos. Mira tu email, también en spam.",net:"Sin conexión, inténtalo otra vez",ok:"¡Es tuyo!",pc:"Ya te lo mandamos por email. ¿Lo quieres también en WhatsApp?",wa:"Recibirlo por WhatsApp",mailonly:"Mira tu email y ábrelo en tu compu",spam:"¿No llega? Busca en spam.",how:"Toca <b>Seguir</b> en el canal 71 Audio. Esta noche ábrelo en tu compu.",mail:"¿No llega el email? Busca en spam.",dl:"Descarga la app, viene dentro.",for:"Descargar para"}};
+let L="es";const ua=navigator.userAgent,phone=/Android|iPhone|iPad|iPod|Mobile|Instagram/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const put=()=>{const t=T[L];document.documentElement.lang=L;document.querySelector("h1").className=L;document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);$("email").placeholder=t.ph;$("wa").href=WA||"#";$("wa").hidden=!WA&&!DEMO;document.querySelector("[data-t=how]").hidden=!WA&&!DEMO;if(!WA&&!DEMO){document.querySelector("[data-t=pc]").textContent=t.mailonly;document.querySelector("[data-t=mail]").textContent=t.spam}$("dw").href=WIN;$("dm").href=MAC;};put();
+const DEV=phone?(/Instagram/i.test(ua)?"tel_insta":"tel"):/Mac/i.test(ua)?"mac":"win";
+/* Compteurs anonymes (SQL 126) : seulement sur le vrai site */
+const V=Math.random().toString(36).slice(2,12).padEnd(10,"0")+Date.now().toString(36),SR=["utm_source","utm_campaign","utm_content"].map(k=>(location.search.match(new RegExp("[?&]"+k+"=([\\w.-]*)"))||[])[1]||"").join("|");
+const step=s=>{if(!/(^|\.)71-audio\.com$/.test(location.hostname))return;try{fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/rpc/page_step",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_dSLBuR3HlIAX0rrjlhFzmg_fyeUxxhj","Content-Type":"application/json"},body:JSON.stringify({p_visit:V,p_page:"rouge",p_step:s,p_src:SR,p_dev:DEV})}).catch(()=>{})}catch(e){}};
+step("vue");setTimeout(()=>step("reste_10s"),10000);
+$("email").addEventListener("focus",()=>step("touche_champ"));$("email").addEventListener("input",()=>step("ecrit_mail"));$("wa").addEventListener("click",()=>step("clic_whatsapp"));$("dw").addEventListener("click",()=>step("clic_windows"));$("dm").addEventListener("click",()=>step("clic_mac"));
+$("f").addEventListener("submit",e=>{e.preventDefault();step("clic_bouton");const a=$("email").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a)){step("mail_invalide");$("err").textContent=T[L].bad;$("email").focus();return}
+$("err").textContent="";const B=$("go");B.disabled=true;
+const P=k=>{try{return decodeURIComponent((location.search.match(new RegExp("[?&]"+k+"=([^&]*)"))||[])[1]||"")}catch(e){return ""}};
+const row={email:a.toLowerCase(),lang:L},src=P("utm_source")?[P("utm_source"),P("utm_campaign"),P("utm_content")].join("|").replace(/[^\w|\- .]/g,"").slice(0,120):"";if(src)row.source=src;
+const done=dup=>{step(dup?"deja_inscrit":"inscrit");if(dup)document.querySelector("[data-t=pc]").textContent=T[L].dup;$("s1").hidden=true;$(phone?"s2":"s3").hidden=false;scrollTo(0,0)};
+const send=n=>fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/site_emails",{method:"POST",headers:{apikey:"sb_publishable_dSLBuR3HlIAX0rrjlhFzmg_fyeUxxhj","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)}).then(r=>{if(r.ok||r.status==409)return done(r.status==409);if(r.status==400&&(row.source||row.lang)){delete row.source;delete row.lang;return send(n)}throw 0}).catch(()=>{if(n<1)return setTimeout(()=>send(n+1),1200);step("panne");B.disabled=false;$("err").textContent=T[L].net});
+send(0);});
+}</script></body></html>
