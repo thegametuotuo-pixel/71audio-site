@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script>
-/* Pub Mexique (27 déc, choix de Matt) : tous les visiteurs de mx-test1 vont sur la page rouge /go/trap/. Source = trap-trasher-b. Pour arrêter : supprimer ce script. */
-(function(){var q=location.search;if(/[?&]utm_campaign=mx-test1(&|$)/.test(q))location.replace("/go/trap/"+q.replace(/utm_content=[^&]*/,"utm_content=trap-trasher-b"))})();
+/* Pub Mexique (27 déc au soir, choix de Matt) : les visiteurs de mx-test1 vont sur la vraie page d'accueil en espagnol. Source = accueil-c. Pour arrêter : supprimer ce script. */
+(function(){var q=location.search;if(/[?&]utm_campaign=mx-test1(&|$)/.test(q)){q=q.replace(/([?&])utm_content=[^&]*/,"$1utm_content=accueil-c");if(!/[?&]lang=/.test(q))q+="&lang=es";location.replace("/"+q)}})();
 </script>
 <title>71 Audio · Free plugins</title>
 <meta name="description" content="All Matt Tosi plugins, free. Leave your email, get the app.">

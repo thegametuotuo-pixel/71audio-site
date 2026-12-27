@@ -10,6 +10,31 @@
 </script>
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
+<style>
+.waBox { margin-top: 18px; text-align: center; }
+.waBox p { font: 400 23px/1.25 var(--f-hand); margin: 0 0 12px; }
+.waBox .wa { display: flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: #161310; border: 3px solid #161310; border-radius: 14px; padding: 14px 10px; font: 400 23px/1.1 var(--f-hand); text-decoration: none; box-shadow: 3px 4px 0 #161310; }
+.waBox .wa svg { width: 28px; height: 28px; flex: none; }
+.waBox small { display: block; margin-top: 12px; font-size: 14px; line-height: 1.4; }
+</style>
+<script>
+/* une image ratée est redemandée toute seule, deux fois */
+document.addEventListener("error",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!/^\/?img\//.test(i.getAttribute("src")||""))return;var n=+(i.dataset.r||0);if(n>1)return;i.dataset.r=n+1;setTimeout(function(){i.src=i.getAttribute("src").split("?")[0]+"?r="+(n+1)},1200*(n+1))},true);
+/* visiteurs des pubs (utm) : source gardée avec le mail (30 jours) + compteurs d'étapes anonymes (SQL 126/127), sans mail ni cookie */
+window.__ad=(function(){
+  function q(k){var m=location.search.match(new RegExp("[?&]"+k+"=([^&]*)"));try{return m?decodeURIComponent(m[1].replace(/\+/g," ")):""}catch(e){return""}}
+  var S="";if(q("utm_source")){S=[q("utm_source"),q("utm_campaign"),q("utm_content")].join("|").replace(/[^\w|\- .]/g,"").slice(0,120);try{localStorage.setItem("71a_src",JSON.stringify({s:S,t:Date.now()}))}catch(e){}}
+  else{try{var o=JSON.parse(localStorage.getItem("71a_src")||"null");if(o&&Date.now()-o.t<30*864e5)S=o.s}catch(e){}}
+  var u=navigator.userAgent,ph=/Android|iPhone|iPad|iPod|Mobile|Instagram|FBAN|FBAV/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),D=ph?(/Instagram|FBAN|FBAV/i.test(u)?"tel_insta":"tel"):(/Mac/i.test(navigator.platform||u)?"mac":"win"),V=Math.random().toString(36).slice(2,12)+Date.now().toString(36),seen={};
+  function step(k){if(!S||seen[k]||!/(^|\.)71-audio\.com$/.test(location.hostname))return;seen[k]=1;try{fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/rpc/page_step",{method:"POST",keepalive:true,headers:{apikey:"sb_publishable_dSLBuR3HlIAX0rrjlhFzmg_fyeUxxhj","Content-Type":"application/json"},body:JSON.stringify({p_visit:V,p_page:"accueil",p_step:k,p_src:S,p_dev:D})}).catch(function(){})}catch(e){}}
+  step("vue");setTimeout(function(){step("reste_10s")},10000);
+  document.addEventListener("focusin",function(e){if(e.target.type==="email")step("touche_champ")});
+  document.addEventListener("input",function(e){if(e.target.type==="email")step("ecrit_mail")});
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
+    if(h==="#getit")step("clic_veux");else if(/whatsapp\.com\/channel/.test(h))step("clic_whatsapp");else if(/apps\.apple\.com/.test(h))step("clic_appstore");else if(/\.dmg$/.test(h))step("clic_mac");else if(/\.exe$/.test(h))step("clic_windows")},true);
+  return{src:S,step:step};
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6835801663">
 <title>71 Audio – Free hand-drawn VST3 &amp; AU plugins</title>
@@ -769,10 +794,12 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
       }
       f.innerHTML = k === "already" ? '<p class="okmsg already">' + window.__tx("already") + "</p>"
         : big ? '<p class="okmsg">' + window.__tx("sentBig") + "</p>" : "<p>" + window.__tx("sent") + "</p>";
+      /* chaîne WhatsApp (Matt, 27 déc) : espagnol seulement, juste après le mail */
+      if (window.__lang === "es") f.innerHTML += '<div class="waBox"><p>Toma el enlace aquí también, para instalar todo cuando estés en tu compu 👇</p><a class="wa" href="https://whatsapp.com/channel/0029VbDrLNqBqbr4H1TNle3P" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-5A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2.2-1.2-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1L10.5 7.5z" fill="currentColor" stroke="none"/></svg>Recibir el enlace por WhatsApp</a><small>El enlace está en el canal 71 Audio. Toca <b>Seguir</b> para no perderlo.</small></div>';
     }
     // no hidden anti-bot field any more (17 dec): iPhone autofill filled it and real signups were silently dropped
     var btn = f.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
-    var tries = 0;
+    var tries = 0, S = window.__ad.src; window.__ad.step("clic_bouton");
     (function send() {
     fetch("https://aimlnwrykpdeupregyfd.supabase.co/rest/v1/site_emails", {
       method: "POST",
@@ -780,11 +807,13 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
       // + language, local time zone, ad source (?src=pub-mx) and phone/computer: for the evening reminder (SQL 66) and ad stats
       body: JSON.stringify({ email: addr, lang: window.__lang, device: document.body.classList.contains("is-phone") ? "phone" : "pc",
         tz: (function () { try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || "").slice(0, 64) || null; } catch (x) { return null; } })(),
-        src: ((location.search.match(/[?&]src=([a-z0-9-]{1,40})/i) || [])[1] || "").toLowerCase() || null })
+        src: ((location.search.match(/[?&]src=([a-z0-9-]{1,40})/i) || [])[1] || "").toLowerCase() || null, source: S || undefined })
     }).then(function (r) {
+      if (r.status === 400 && S) { S = ""; return send(); }   // never lose a signup over the ad tag
       if (!r.ok && r.status !== 409 && tries++ < 1) return setTimeout(send, 1200);
+      window.__ad.step(r.ok ? "inscrit" : r.status === 409 ? "deja_inscrit" : "panne");
       show(r.status === 409 ? "already" : "sent");
-    }).catch(function () { if (tries++ < 1) return setTimeout(send, 1200); show("sent"); });
+    }).catch(function () { if (tries++ < 1) return setTimeout(send, 1200); window.__ad.step("panne"); show("sent"); });
     })();
   });
   });
