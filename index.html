@@ -17,12 +17,12 @@
 .waBox .wa svg { width: 28px; height: 28px; flex: none; }
 .waBox small { display: block; margin-top: 12px; font-size: 14px; line-height: 1.4; }
 .waPc { max-width: 460px; margin: 26px auto 4px; border-top: 3px dashed rgba(22,19,16,.35); padding-top: 18px; }
-.waTop { margin: 16px 0 4px; } .waTop .wa { font-size: 27px; padding: 18px 10px; } .waTop .wa svg { width: 32px; height: 32px; }
+.waTop { margin: 4px 0; } .waTop .wa { font-size: 23px; padding: 18px 10px; } .waTop .wa svg { width: 32px; height: 32px; }
 .waTop .or { display: flex; align-items: center; gap: 12px; margin: 20px 0 12px; font: 400 21px/1 var(--f-hand); } .waTop .or::before, .waTop .or::after { content: ""; flex: 1; border-top: 3px dashed currentColor; opacity: .45; }
 </style>
 <script>
 /* chaînes WhatsApp par langue (une langue absente = pas de bouton) */
-window.__wa={"es": {"u": "https://whatsapp.com/channel/0029VbDrLNqBqbr4H1TNle3P", "h": "¿Dónde te mando los plugins?", "p": "Te mando el enlace. Lo abres en tu compu (Mac o PC) y listo. 100% gratis.", "b": "Por WhatsApp", "s": "El enlace está en el canal 71 Audio. Toca <b>Seguir</b> para no perderlo.", "o": "o por email", "a": "Toma el enlace aquí también, para instalar todo cuando estés en tu compu 👇", "ab": "Recibir el enlace por WhatsApp", "n": "Entérate de todas las novedades", "nb": "Seguir el canal de WhatsApp"}, "fr": {"u": "https://whatsapp.com/channel/0029Vb9NgBw7DAX6J2gMxt39", "h": "Je t'envoie les plugins où ?", "p": "Tu reçois le lien, tu l'ouvres sur ton ordi (Mac ou PC) et c'est parti. 100 % gratuit.", "b": "Sur WhatsApp", "s": "Le lien est sur la chaîne 71 Audio. Appuie sur <b>Suivre</b> pour ne pas le perdre.", "o": "ou par mail", "a": "Prends aussi le lien ici, pour tout installer quand tu seras sur ton ordi 👇", "ab": "Recevoir le lien sur WhatsApp", "n": "Reste au courant de toutes les nouveautés", "nb": "Suivre la chaîne WhatsApp"}};
+window.__wa={"es": {"u": "https://whatsapp.com/channel/0029VbDrLNqBqbr4H1TNle3P", "h": "¿Dónde te mando los plugins?", "p": "Te mando el enlace. Lo abres en tu compu (Mac o PC) y listo. 100% gratis.", "b": "Por WhatsApp", "s": "El enlace está en el canal 71 Audio. Toca <b>Seguir</b> para no perderlo.", "o": "o también", "a": "Toma el enlace aquí también, para instalar todo cuando estés en tu compu 👇", "ab": "Recibir el enlace por WhatsApp", "n": "Entérate de todas las novedades", "nb": "Seguir el canal de WhatsApp"}, "fr": {"u": "https://whatsapp.com/channel/0029Vb9NgBw7DAX6J2gMxt39", "h": "Je t'envoie les plugins où ?", "p": "Tu reçois le lien, tu l'ouvres sur ton ordi (Mac ou PC) et c'est parti. 100 % gratuit.", "b": "Sur WhatsApp", "s": "Le lien est sur la chaîne 71 Audio. Appuie sur <b>Suivre</b> pour ne pas le perdre.", "o": "ou aussi", "a": "Prends aussi le lien ici, pour tout installer quand tu seras sur ton ordi 👇", "ab": "Recevoir le lien sur WhatsApp", "n": "Reste au courant de toutes les nouveautés", "nb": "Suivre la chaîne WhatsApp"}};
 window.__waSvg="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21l1.6-5A8.6 8.6 0 1 1 8 19.4z\"/><path d=\"M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2.2-1.2-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1L10.5 7.5z\" fill=\"currentColor\" stroke=\"none\"/></svg>";
 /* une image ratée est redemandée toute seule, deux fois */
 document.addEventListener("error",function(e){var i=e.target;if(!i||i.tagName!=="IMG"||!/^\/?img\//.test(i.getAttribute("src")||""))return;var n=+(i.dataset.r||0);if(n>1)return;i.dataset.r=n+1;setTimeout(function(){i.src=i.getAttribute("src").split("?")[0]+"?r="+(n+1)},1200*(n+1))},true);
@@ -769,10 +769,9 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href="#getit"]'); if (!a) return;
     e.preventDefault();
-    var wt = box.querySelector(".waTop");   // WhatsApp d'abord : on arrive dessus, sans ouvrir le clavier
-    (wt || box).scrollIntoView({ behavior: "smooth", block: "center" });
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
     box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
-    if (!wt) setTimeout(function () { var i = box.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true }); }, 600);
+    setTimeout(function () { var i = box.querySelector("input[type=email]"); if (i) i.focus({ preventScroll: true }); }, 600);
   });
   if (st && "IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { st.classList.toggle("off", es[0].isIntersecting || !box.querySelector("input[type=email]")); }, { threshold: 0.25 }).observe(box);
@@ -980,7 +979,7 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
 </script>
 </html>
 <script>
-/* WhatsApp en premier, le mail dessous (Matt, 28 déc) : téléphone seulement, langues de window.__wa */
+/* Le mail en premier, WhatsApp juste dessous (Matt, 30 déc : 4,5 % de mails contre 1,9 % avec WhatsApp devant) ; langues de window.__wa */
 (function () {
   var f = document.getElementById("phoneForm"), apply = window.__applyLang; if (!f || !apply) return;
   function wa() {
@@ -992,11 +991,9 @@ a.card:hover .get { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(
       f.parentNode.insertBefore(pc, f.nextSibling);
     }
     if (!on) return;
-    document.querySelector('#getit [data-t="phoneH"]').textContent = on.h;
-    document.querySelector('#getit [data-t="phoneP"]').textContent = on.p;
     w = document.createElement("div"); w.className = "waBox waTop";
-    w.innerHTML = '<a class="wa" href="' + on.u + '" target="_blank" rel="noopener">' + window.__waSvg + on.b + '</a><small>' + on.s + '</small><div class="or">' + on.o + '</div>';
-    f.parentNode.insertBefore(w, f);
+    w.innerHTML = '<div class="or">' + on.o + '</div><a class="wa" href="' + on.u + '" target="_blank" rel="noopener">' + window.__waSvg + on.ab + '</a><small>' + on.s + '</small>';
+    f.parentNode.insertBefore(w, f.nextSibling);
   }
   window.__applyLang = function (l) { apply(l); wa(); }; wa();
 })();
